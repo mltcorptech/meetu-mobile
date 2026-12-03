@@ -114,6 +114,12 @@ export const posts: MeetUPost[] = [
   },
 ]
 
+export const messageRequests = [
+  { id: 'request-1', user: stories[4], preview: 'Hey! I loved your photos from Cape Town. Would love to connect.', time: '12m' },
+  { id: 'request-2', user: stories[1], preview: 'Are you going to the weekend market?', time: '1h' },
+  { id: 'request-3', user: stories[3], preview: 'Your post about local music made my day.', time: '3h' },
+]
+
 export const conversations = [
   { id: 'chat-1', user: stories[0], preview: 'Hey! How are you?', time: '2m', unread: 2 },
   { id: 'chat-2', user: stories[1], preview: 'Sounds good! 👍', time: '12m', unread: 1 },

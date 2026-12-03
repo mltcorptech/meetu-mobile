@@ -26,6 +26,7 @@ function AppNavigator() {
           <Stack.Screen name="create" options={{ presentation: 'card' }} />
           <Stack.Screen name="profile" options={{ presentation: 'card' }} />
           <Stack.Screen name="compose" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="message-requests" options={{ presentation: 'card' }} />
         </Stack>
       </SafeAreaView>
     </>
