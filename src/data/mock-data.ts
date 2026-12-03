@@ -7,13 +7,12 @@ export type MeetUUser = {
   seen?: boolean
 }
 
-export type MeetUPost = {
+type MeetUPostBase = {
   id: string
   author: MeetUUser
   location?: string
   time: string
   caption: string
-  image: string
   likes: number
   reposts: number
   comments: number
@@ -22,6 +21,11 @@ export type MeetUPost = {
   likedBy: string[]
   previewComment: { author: string; text: string }
 }
+
+export type MeetUPost = MeetUPostBase & (
+  | { type: 'image'; image: string }
+  | { type: 'text'; image?: never }
+)
 
 const photo = (id: string, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
@@ -44,6 +48,7 @@ export const stories: MeetUUser[] = [
 export const posts: MeetUPost[] = [
   {
     id: 'post-1',
+    type: 'image',
     author: { ...stories[0], verified: true },
     location: 'Cape Town, South Africa',
     time: '2h',
@@ -59,6 +64,7 @@ export const posts: MeetUPost[] = [
   },
   {
     id: 'post-2',
+    type: 'image',
     author: { ...stories[1], verified: true },
     location: 'Johannesburg, South Africa',
     time: '4h',
@@ -71,6 +77,21 @@ export const posts: MeetUPost[] = [
     shares: 14,
     likedBy: ['LeratoM'],
     previewComment: { author: 'Mpho_R', text: 'This is the energy!' },
+  },
+  {
+    id: 'post-3',
+    type: 'text',
+    author: { ...stories[2] },
+    location: 'Johannesburg, South Africa',
+    time: '1h',
+    caption: 'A reminder to make space for the small moments. What’s one good thing that happened today? #DailyReflection',
+    likes: 213,
+    reposts: 8,
+    comments: 19,
+    bookmarks: 54,
+    shares: 3,
+    likedBy: ['LeratoM', 'Mpho_R'],
+    previewComment: { author: 'LeratoM', text: 'A sunny afternoon with my family.' },
   },
 ]
 

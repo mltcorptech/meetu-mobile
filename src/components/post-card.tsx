@@ -37,9 +37,15 @@ export function PostCard({ post }: Props) {
         </Pressable>
       </View>
 
-      <Pressable accessibilityRole="button" accessibilityLabel={`Open post by ${post.author.name}`} onPress={() => Alert.alert('Post details', 'Full post details are coming in the next MeetU build.')}>
-        <Image source={{ uri: post.image }} contentFit="cover" transition={200} style={styles.postImage} />
-      </Pressable>
+      {post.type === 'image' ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={`Open post by ${post.author.name}`} onPress={() => Alert.alert('Post details', 'Full post details are coming in the next MeetU build.')}>
+          <Image source={{ uri: post.image }} contentFit="cover" transition={200} style={styles.postImage} />
+        </Pressable>
+      ) : (
+        <View style={styles.textPostBody}>
+          <Text style={styles.textPostText}>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>
+        </View>
+      )}
       <View style={styles.actions}>
         <View style={styles.actionGroup}>
           <Pressable accessibilityRole="button" accessibilityLabel={`${liked ? 'Unlike' : 'Like'} post, ${post.likes + (liked ? 1 : 0)} likes`} accessibilityState={{ selected: liked }} hitSlop={6} style={styles.actionWithCount} onPress={() => setLiked(!liked)}>
@@ -65,7 +71,7 @@ export function PostCard({ post }: Props) {
         </Pressable>
       </View>
       <Text style={styles.likedBy}>Liked by <Text style={styles.strong}>{post.likedBy[0]}</Text> and <Text style={styles.strong}>{post.likes - 1 + (liked ? 1 : 0)} others</Text></Text>
-      <Text style={styles.caption}><Text style={styles.strong}>{post.author.name} </Text>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>
+      {post.type === 'image' && <Text style={styles.caption}><Text style={styles.strong}>{post.author.name} </Text>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>}
       <Pressable accessibilityRole="button" onPress={() => Alert.alert('Comments', `${post.comments} comments are waiting for you.`)}>
         <Text style={styles.viewComments}>View all {post.comments} comments</Text>
       </Pressable>
@@ -86,6 +92,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   name: { color: colors.navy, fontSize: 14, fontWeight: '700' },
   meta: { color: colors.muted, fontSize: 11 },
   postImage: { width: '100%', aspectRatio: 1.2, borderRadius: 13, backgroundColor: colors.subtle },
+  textPostBody: { padding: 15, borderRadius: 13, backgroundColor: colors.subtle },
+  textPostText: { color: colors.navy, fontSize: 16, lineHeight: 24 },
   actions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 8, paddingBottom: 4 },
   actionGroup: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   actionWithCount: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 44, minWidth: 44 },
