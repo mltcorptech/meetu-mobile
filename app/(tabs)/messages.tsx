@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
-import { useState } from 'react'
+import { useRef, useState, type ComponentRef } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { ConversationListRow } from '../../src/components/conversation-list-row'
 import { conversations, messageRequests } from '../../src/data/mock-data'
@@ -20,6 +20,7 @@ export default function MessagesScreen() {
   const colors = getMessagePalette(colorScheme, themeColors)
   const styles = createStyles(colors)
   const router = useRouter()
+  const searchInputRef = useRef<ComponentRef<typeof TextInput>>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [activeFilter, setActiveFilter] = useState<InboxFilter>('all')
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase()
@@ -48,19 +49,35 @@ export default function MessagesScreen() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.title}>Messages</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Start a new message"
-            onPress={() => router.push({ pathname: '/compose', params: { type: 'message' } })}
-            style={({ pressed }) => [styles.newMessage, pressed && styles.pressed]}
-          >
-            <Ionicons name="add" size={25} color={colors.surface} />
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Search conversations"
+              accessibilityHint="Focuses the conversation search field"
+              onPress={() => searchInputRef.current?.focus()}
+              style={({ pressed }) => [styles.headerAction, pressed && styles.pressed]}
+            >
+              <Ionicons name="search-outline" size={22} color={colors.primary} />
+            </Pressable>
+            <View accessible accessibilityRole="image" accessibilityLabel="Activity, unread indicator; screen not available yet" style={styles.activityAction}>
+              <Ionicons name="notifications-outline" size={22} color={colors.primary} />
+              <View style={styles.activityBadge} />
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Start a new message"
+              onPress={() => router.push({ pathname: '/compose', params: { type: 'message' } })}
+              style={({ pressed }) => [styles.newMessage, pressed && styles.pressed]}
+            >
+              <Ionicons name="create-outline" size={21} color={colors.surface} />
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.search}>
           <Ionicons name="search" size={20} color={colors.muted} />
           <TextInput
+            ref={searchInputRef}
             placeholder="Search conversations…"
             placeholderTextColor={colors.muted}
             style={styles.searchInput}
@@ -142,8 +159,12 @@ export default function MessagesScreen() {
 const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { paddingTop: 12, paddingBottom: 20 },
-  header: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, marginBottom: 14 },
-  title: { color: colors.primary, fontSize: 30, fontWeight: '800', letterSpacing: -0.7 },
+  header: { minHeight: 52, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, marginBottom: 14 },
+  title: { flex: 1, color: colors.primary, fontSize: 30, fontWeight: '800', letterSpacing: -0.7 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  headerAction: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  activityAction: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', position: 'relative' },
+  activityBadge: { position: 'absolute', top: 8, right: 8, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.primary, borderWidth: 2, borderColor: colors.background },
   newMessage: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.72 },
   search: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 18, paddingLeft: 16, paddingRight: 4, borderRadius: 26, backgroundColor: colors.surface },
