@@ -61,14 +61,17 @@ export default function MessagesScreen() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.title}>Messages</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Start a new message"
-            onPress={() => router.push({ pathname: '/compose', params: { type: 'message' } })}
-            style={({ pressed }) => [styles.newMessage, pressed && styles.pressed]}
-          >
-            <Ionicons name="create-outline" size={21} color={colors.surface} />
-          </Pressable>
+          <View style={styles.headerActions} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <View style={styles.headerAction}>
+              <Ionicons name="create-outline" size={21} color={colors.primary} />
+            </View>
+            <View style={styles.headerAction}>
+              <Ionicons name="notifications-outline" size={21} color={colors.primary} />
+            </View>
+            <View style={styles.headerAction}>
+              <Ionicons name="search-outline" size={21} color={colors.primary} />
+            </View>
+          </View>
         </View>
 
         <View style={styles.search}>
@@ -141,7 +144,8 @@ const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleShee
   content: { paddingTop: 12, paddingBottom: 20 },
   header: { minHeight: 54, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, marginBottom: 14 },
   title: { flex: 1, color: colors.primary, fontSize: 30, fontWeight: '800', letterSpacing: -0.7 },
-  newMessage: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  headerActions: { flexDirection: 'row', alignItems: 'center' },
+  headerAction: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.72 },
   search: { minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 18, paddingLeft: 16, paddingRight: 4, borderRadius: 26, backgroundColor: colors.surface },
   searchInput: { flex: 1, minWidth: 0, height: 50, color: colors.text, fontSize: 16 },
