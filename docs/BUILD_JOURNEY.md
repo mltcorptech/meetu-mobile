@@ -17,7 +17,7 @@ The repository is `mltcorptech/meetu-mobile`. The app is an Expo SDK 58 / React 
 | Expo app shell and prototype routes | Implemented; Home, Discover, Create, Messages, Settings, Profile, and composer surfaces exist. PR #1: https://github.com/mltcorptech/meetu-mobile/pull/1 |
 | Light/dark appearance selection | Implemented as a local appearance preference; exact approved dark-mode tokens remain open. PR #2: https://github.com/mltcorptech/meetu-mobile/pull/2 |
 | Root safe-area handling | `SafeAreaProvider` and a root top safe-area view are in place. TypeScript passed. Native hardware-inset rendering was not directly verified in the web preview. PR #3: https://github.com/mltcorptech/meetu-mobile/pull/3 |
-| Repository documentation baseline | Complete: README, approved product source, architecture/current gaps, development workflow, and this journey are documented before feature planning. |
+| Repository documentation baseline | Complete: README, approved product source, architecture/current gaps, development workflow, and this journey are documented before feature planning. [PR #4](https://github.com/mltcorptech/meetu-mobile/pull/4) |
 
 ## Current implementation gaps
 
