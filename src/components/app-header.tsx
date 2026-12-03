@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native'
+import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
+import { Pressable, StyleSheet, View } from 'react-native'
 import { me } from '../data/mock-data'
 import { useTheme } from '../theme/theme-provider'
 import type { ThemeColors } from '../theme/colors'
@@ -12,15 +13,22 @@ export function AppHeader() {
   const router = useRouter()
   return (
     <View style={styles.header}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Open your profile" hitSlop={8} onPress={() => router.push('/profile')}>
-        <UserAvatar uri={me.avatar} size={40} />
-      </Pressable>
       <MeetULogo />
-      <View style={{ width: 40 }} />
+      <View style={styles.actions}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Create a post or story" onPress={() => router.push('/create')} style={styles.createButton}>
+          <Ionicons name="add" size={25} color={colors.surface} />
+        </Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Open your profile" onPress={() => router.push('/profile')} style={styles.profileButton}>
+          <UserAvatar uri={me.avatar} size={40} />
+        </Pressable>
+      </View>
     </View>
   )
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  header: { height: 54, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, backgroundColor: colors.background },
+  header: { minHeight: 58, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, backgroundColor: colors.background },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  createButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.coral, alignItems: 'center', justifyContent: 'center' },
+  profileButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 })
