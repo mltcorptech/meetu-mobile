@@ -6,6 +6,7 @@ import type { MeetUPost } from '../data/mock-data'
 import { useTheme } from '../theme/theme-provider'
 import type { ThemeColors } from '../theme/colors'
 import { UserAvatar } from './user-avatar'
+import { VideoPostMedia } from './video-post-media'
 
 type Props = { post: MeetUPost }
 
@@ -41,6 +42,8 @@ export function PostCard({ post }: Props) {
         <Pressable accessibilityRole="button" accessibilityLabel={`Open post by ${post.author.name}`} onPress={() => Alert.alert('Post details', 'Full post details are coming in the next MeetU build.')}>
           <Image source={{ uri: post.image }} contentFit="cover" transition={200} style={styles.postImage} />
         </Pressable>
+      ) : post.type === 'video' ? (
+        <VideoPostMedia video={post.video} poster={post.poster} duration={post.duration} />
       ) : (
         <View style={styles.textPostBody}>
           <Text style={styles.textPostText}>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>
@@ -71,7 +74,7 @@ export function PostCard({ post }: Props) {
         </Pressable>
       </View>
       <Text style={styles.likedBy}>Liked by <Text style={styles.strong}>{post.likedBy[0]}</Text> and <Text style={styles.strong}>{post.likes - 1 + (liked ? 1 : 0)} others</Text></Text>
-      {post.type === 'image' && <Text style={styles.caption}><Text style={styles.strong}>{post.author.name} </Text>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>}
+      {post.type !== 'text' && <Text style={styles.caption}><Text style={styles.strong}>{post.author.name} </Text>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>}
       <Pressable accessibilityRole="button" onPress={() => Alert.alert('Comments', `${post.comments} comments are waiting for you.`)}>
         <Text style={styles.viewComments}>View all {post.comments} comments</Text>
       </Pressable>

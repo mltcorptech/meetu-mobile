@@ -24,6 +24,7 @@ type MeetUPostBase = {
 
 export type MeetUPost = MeetUPostBase & (
   | { type: 'image'; image: string }
+  | { type: 'video'; video: string; poster: string; duration: string; image?: never }
   | { type: 'text'; image?: never }
 )
 
@@ -61,6 +62,24 @@ export const posts: MeetUPost[] = [
     shares: 29,
     likedBy: ['Thabo_97', 'Neo_Kay'],
     previewComment: { author: 'Neo_Kay', text: 'This view is beautiful!' },
+  },
+  {
+    id: 'post-video-demo',
+    type: 'video',
+    author: { ...stories[2] },
+    location: 'Pretoria, South Africa',
+    time: '35m',
+    caption: 'Demo video: a quiet garden moment. #MeetUVideo',
+    video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+    poster: photo('photo-1470252649378-9c29740c9fa8'),
+    duration: '0:05',
+    likes: 326,
+    reposts: 12,
+    comments: 24,
+    bookmarks: 41,
+    shares: 8,
+    likedBy: ['LeratoM', 'Thabo_97'],
+    previewComment: { author: 'LeratoM', text: 'Such a peaceful moment.' },
   },
   {
     id: 'post-2',
