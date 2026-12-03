@@ -15,7 +15,10 @@ export type MeetUPost = {
   caption: string
   image: string
   likes: number
+  reposts: number
   comments: number
+  bookmarks: number
+  shares: number
   likedBy: string[]
   previewComment: { author: string; text: string }
 }
@@ -47,7 +50,10 @@ export const posts: MeetUPost[] = [
     caption: 'A little golden hour never hurt anybody. Saving this one for the days that need a reminder to slow down. #GoldenHour #CapeTown',
     image: photo('photo-1470252649378-9c29740c9fa8'),
     likes: 842,
+    reposts: 46,
     comments: 127,
+    bookmarks: 183,
+    shares: 29,
     likedBy: ['Thabo_97', 'Neo_Kay'],
     previewComment: { author: 'Neo_Kay', text: 'This view is beautiful!' },
   },
@@ -59,7 +65,10 @@ export const posts: MeetUPost[] = [
     caption: 'Weekend plans: good music, good people, and absolutely nowhere to be. ✨',
     image: photo('photo-1519608487953-e999c86e7455'),
     likes: 516,
+    reposts: 24,
     comments: 38,
+    bookmarks: 96,
+    shares: 14,
     likedBy: ['LeratoM'],
     previewComment: { author: 'Mpho_R', text: 'This is the energy!' },
   },

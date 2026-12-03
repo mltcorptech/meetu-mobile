@@ -29,7 +29,7 @@ This document describes what is in the repository today. Approved product intent
 
 - `src/components/app-header.tsx`: Home header implementation.
 - `src/components/meet-u-logo.tsx`: wordmark.
-- `src/components/post-card.tsx`: current image-oriented post card. Likes, bookmarks, caption expansion, and a one-item comment preview use component-local state; other actions are alerts or native share UI.
+- `src/components/post-card.tsx`: current image-oriented post card. Likes, reposts, and bookmarks use reversible component-local state; the shared action row shows demo counts for Like, Repost, Comment, Bookmark, and Share. Caption expansion and a one-item comment preview also use component-local state; none of this social state is persisted.
 - `src/components/story-strip.tsx`: demo story row. Story actions currently show placeholder alerts.
 - `src/components/user-avatar.tsx`: reusable avatar.
 - `src/data/mock-data.ts`: typed demo users, stories, image posts, and conversations. Images are remote Unsplash URLs.
@@ -50,7 +50,7 @@ The table is a gap record, not approval to implement these changes. Each future 
 | Bottom navigation | Home, Discover, Messages, Settings (four tabs); no central Create tab. | Current tab bar has five tabs, including Create. |
 | Home header | MeetU branding at left; Create (+) and profile at right; Home only. | Current header places avatar at left, logo in the center, and an empty placeholder at right. |
 | Post types | Text, image, and video cards sharing a consistent structure. | Demo data and `PostCard` currently render image posts only. |
-| Post actions | Like, Repost, Comment, Bookmark grouped left with numeric counts; Share separated at far right with a count. | Current row includes Like and Comment counts, Bookmark without a count, and Share without a count; Repost is absent. |
+| Post actions | Like, Repost, Comment, Bookmark grouped left with numeric counts; Share separated at far right with a count. | The image post card renders the approved row with demo counts for all five actions. Like, Repost, and Bookmark toggles are local component state only; counts are not persisted and the full comments/share backend behavior is not implemented. |
 | Stories | Add Story opens a composer; Home Create opens a post/story chooser. | Create screen offers choices, but Home story controls currently display placeholder alerts. |
 | Discover | Search-led discovery of people, posts, hashtags, and topics; suggested people and popular content. | Search filters demo story users by name/handle; topic chips and follow toggles are local state; content tiles are static demo imagery. |
 | Messages | Social inbox with All/Unread/Groups/Requests and one-to-one chat, requests, and sharing. | Current screen lists demo conversations; requests are a placeholder; there is no conversation thread or delivery. |
