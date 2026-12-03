@@ -122,7 +122,37 @@ export const messageRequests = [
 
 export const conversations = [
   { id: 'chat-1', user: stories[0], preview: 'Hey! How are you?', time: '2m', unread: 2 },
-  { id: 'chat-2', user: stories[1], preview: 'Sounds good! 👍', time: '12m', unread: 1 },
+  { id: 'chat-2', user: stories[1], preview: 'Sounds good!', time: '12m', unread: 1 },
   { id: 'chat-3', user: stories[2], preview: 'See you later!', time: '1h', unread: 0 },
   { id: 'chat-4', user: stories[3], preview: 'Okay, thanks!', time: '2h', unread: 0 },
 ]
+
+export type ConversationMessage = {
+  id: string
+  text: string
+  time: string
+  direction: 'incoming' | 'outgoing'
+  status?: 'sent' | 'read'
+}
+
+export const conversationMessages: Record<string, ConversationMessage[]> = {
+  'chat-1': [
+    { id: 'chat-1-message-1', text: 'Hey! How are you doing?', time: '9:12 AM', direction: 'incoming' },
+    { id: 'chat-1-message-2', text: "I'm good! Just studying. How about you?", time: '9:14 AM', direction: 'outgoing', status: 'read' },
+    { id: 'chat-1-message-3', text: "Same here. Let's catch up later today?", time: '9:16 AM', direction: 'incoming' },
+    { id: 'chat-1-message-4', text: 'Sounds good! What time?', time: '9:17 AM', direction: 'outgoing', status: 'read' },
+    { id: 'chat-1-message-5', text: 'Maybe around 6pm?', time: '9:18 AM', direction: 'incoming' },
+  ],
+  'chat-2': [
+    { id: 'chat-2-message-1', text: 'Are we still meeting after class?', time: '12:08 PM', direction: 'outgoing', status: 'read' },
+    { id: 'chat-2-message-2', text: 'Sounds good!', time: '12:12 PM', direction: 'incoming' },
+  ],
+  'chat-3': [
+    { id: 'chat-3-message-1', text: 'Thanks for coming through today.', time: '11:42 AM', direction: 'outgoing', status: 'read' },
+    { id: 'chat-3-message-2', text: 'See you later!', time: '11:46 AM', direction: 'incoming' },
+  ],
+  'chat-4': [
+    { id: 'chat-4-message-1', text: 'I sent you the details we discussed.', time: '10:25 AM', direction: 'outgoing', status: 'read' },
+    { id: 'chat-4-message-2', text: 'Okay, thanks!', time: '10:29 AM', direction: 'incoming' },
+  ],
+}

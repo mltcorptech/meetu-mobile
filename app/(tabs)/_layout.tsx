@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { Tabs } from 'expo-router'
 import { StyleSheet } from 'react-native'
 import { useTheme } from '../../src/theme/theme-provider'
+import { getMessagePalette } from '../../src/theme/message-palette'
 import type { ThemeColors } from '../../src/theme/colors'
 
 const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -19,12 +20,13 @@ const activeIcons: Partial<Record<string, keyof typeof Ionicons.glyphMap>> = {
 }
 
 export default function TabLayout() {
-  const { colors } = useTheme()
+  const { colors, colorScheme } = useTheme()
   const styles = createStyles(colors)
+  const messagesPalette = getMessagePalette(colorScheme, colors)
   return (
     <Tabs screenOptions={({ route }) => ({
       headerShown: false,
-      tabBarActiveTintColor: colors.coral,
+      tabBarActiveTintColor: route.name === 'messages' ? messagesPalette.primary : colors.coral,
       tabBarInactiveTintColor: colors.muted,
       tabBarLabelStyle: { fontSize: 10, fontWeight: '600', marginTop: -2 },
       tabBarStyle: styles.bar,
