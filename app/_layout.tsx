@@ -23,6 +23,7 @@ function AppNavigator() {
       <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.background }}>
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="create" options={{ presentation: 'card' }} />
           <Stack.Screen name="profile" options={{ presentation: 'card' }} />
           <Stack.Screen name="compose" options={{ presentation: 'modal' }} />
         </Stack>

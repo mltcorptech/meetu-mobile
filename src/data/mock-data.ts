@@ -7,18 +7,26 @@ export type MeetUUser = {
   seen?: boolean
 }
 
-export type MeetUPost = {
+type MeetUPostBase = {
   id: string
   author: MeetUUser
   location?: string
   time: string
   caption: string
-  image: string
   likes: number
+  reposts: number
   comments: number
+  bookmarks: number
+  shares: number
   likedBy: string[]
   previewComment: { author: string; text: string }
 }
+
+export type MeetUPost = MeetUPostBase & (
+  | { type: 'image'; image: string }
+  | { type: 'video'; video: string; poster: string; duration: string; image?: never }
+  | { type: 'text'; image?: never }
+)
 
 const photo = (id: string, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
@@ -41,27 +49,68 @@ export const stories: MeetUUser[] = [
 export const posts: MeetUPost[] = [
   {
     id: 'post-1',
+    type: 'image',
     author: { ...stories[0], verified: true },
     location: 'Cape Town, South Africa',
     time: '2h',
     caption: 'A little golden hour never hurt anybody. Saving this one for the days that need a reminder to slow down. #GoldenHour #CapeTown',
     image: photo('photo-1470252649378-9c29740c9fa8'),
     likes: 842,
+    reposts: 46,
     comments: 127,
+    bookmarks: 183,
+    shares: 29,
     likedBy: ['Thabo_97', 'Neo_Kay'],
     previewComment: { author: 'Neo_Kay', text: 'This view is beautiful!' },
   },
   {
+    id: 'post-video-demo',
+    type: 'video',
+    author: { ...stories[2] },
+    location: 'Pretoria, South Africa',
+    time: '35m',
+    caption: 'Demo video: a quiet garden moment. #MeetUVideo',
+    video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+    poster: photo('photo-1470252649378-9c29740c9fa8'),
+    duration: '0:05',
+    likes: 326,
+    reposts: 12,
+    comments: 24,
+    bookmarks: 41,
+    shares: 8,
+    likedBy: ['LeratoM', 'Thabo_97'],
+    previewComment: { author: 'LeratoM', text: 'Such a peaceful moment.' },
+  },
+  {
     id: 'post-2',
+    type: 'image',
     author: { ...stories[1], verified: true },
     location: 'Johannesburg, South Africa',
     time: '4h',
     caption: 'Weekend plans: good music, good people, and absolutely nowhere to be. ✨',
     image: photo('photo-1519608487953-e999c86e7455'),
     likes: 516,
+    reposts: 24,
     comments: 38,
+    bookmarks: 96,
+    shares: 14,
     likedBy: ['LeratoM'],
     previewComment: { author: 'Mpho_R', text: 'This is the energy!' },
+  },
+  {
+    id: 'post-3',
+    type: 'text',
+    author: { ...stories[2] },
+    location: 'Johannesburg, South Africa',
+    time: '1h',
+    caption: 'A reminder to make space for the small moments. What’s one good thing that happened today? #DailyReflection',
+    likes: 213,
+    reposts: 8,
+    comments: 19,
+    bookmarks: 54,
+    shares: 3,
+    likedBy: ['LeratoM', 'Mpho_R'],
+    previewComment: { author: 'LeratoM', text: 'A sunny afternoon with my family.' },
   },
 ]
 

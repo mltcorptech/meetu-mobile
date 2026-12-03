@@ -1,1 +1,29 @@
-{"expo":{"name":"MeetU","slug":"meetu-mobile","scheme":"meetu","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"light","plugins":["expo-router"],"experiments":{"typedRoutes":true},"web":{"bundler":"metro","output":"static"},"ios":{"supportsTablet":false},"android":{"adaptiveIcon":{"backgroundColor":"#FAF9FC"}}}}
+{
+  "expo": {
+    "name": "MeetU",
+    "slug": "meetu-mobile",
+    "scheme": "meetu",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-video"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FAF9FC"
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ import type { MeetUPost } from '../data/mock-data'
 import { useTheme } from '../theme/theme-provider'
 import type { ThemeColors } from '../theme/colors'
 import { UserAvatar } from './user-avatar'
+import { VideoPostMedia } from './video-post-media'
 
 type Props = { post: MeetUPost }
 
@@ -13,6 +14,7 @@ export function PostCard({ post }: Props) {
   const { colors } = useTheme()
   const styles = createStyles(colors)
   const [liked, setLiked] = useState(false)
+  const [reposted, setReposted] = useState(false)
   const [saved, setSaved] = useState(false)
   const [captionExpanded, setCaptionExpanded] = useState(false)
   const [comment, setComment] = useState('')
@@ -36,27 +38,43 @@ export function PostCard({ post }: Props) {
         </Pressable>
       </View>
 
-      <Pressable accessibilityRole="button" accessibilityLabel={`Open post by ${post.author.name}`} onPress={() => Alert.alert('Post details', 'Full post details are coming in the next MeetU build.')}>
-        <Image source={{ uri: post.image }} contentFit="cover" transition={200} style={styles.postImage} />
-      </Pressable>
+      {post.type === 'image' ? (
+        <Pressable accessibilityRole="button" accessibilityLabel={`Open post by ${post.author.name}`} onPress={() => Alert.alert('Post details', 'Full post details are coming in the next MeetU build.')}>
+          <Image source={{ uri: post.image }} contentFit="cover" transition={200} style={styles.postImage} />
+        </Pressable>
+      ) : post.type === 'video' ? (
+        <VideoPostMedia video={post.video} poster={post.poster} duration={post.duration} />
+      ) : (
+        <View style={styles.textPostBody}>
+          <Text style={styles.textPostText}>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>
+        </View>
+      )}
       <View style={styles.actions}>
-        <Pressable accessibilityRole="button" accessibilityLabel={liked ? 'Unlike post' : 'Like post'} hitSlop={9} style={styles.actionWithCount} onPress={() => setLiked(!liked)}>
-          <Ionicons name={liked ? 'heart' : 'heart-outline'} size={25} color={liked ? colors.coral : colors.navy} />
-          <Text style={styles.count}>{post.likes + (liked ? 1 : 0)}</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Open comments" hitSlop={9} style={styles.actionWithCount} onPress={() => Alert.alert('Comments', 'The full comment thread is coming in the next MeetU build.')}>
-          <Ionicons name="chatbubble-outline" size={23} color={colors.navy} />
-          <Text style={styles.count}>{post.comments}</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={saved ? 'Remove saved post' : 'Save post'} hitSlop={9} onPress={() => setSaved(!saved)}>
-          <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={23} color={saved ? colors.coral : colors.navy} />
-        </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Share post" hitSlop={9} style={styles.share} onPress={() => Share.share({ message: `${post.caption}\nShared from MeetU` })}>
-          <Ionicons name="paper-plane-outline" size={22} color={colors.navy} />
+        <View style={styles.actionGroup}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${liked ? 'Unlike' : 'Like'} post, ${post.likes + (liked ? 1 : 0)} likes`} accessibilityState={{ selected: liked }} hitSlop={6} style={styles.actionWithCount} onPress={() => setLiked(!liked)}>
+            <Ionicons name={liked ? 'heart' : 'heart-outline'} size={23} color={liked ? colors.coral : colors.navy} />
+            <Text style={styles.count}>{post.likes + (liked ? 1 : 0)}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${reposted ? 'Undo repost' : 'Repost'} post, ${post.reposts + (reposted ? 1 : 0)} reposts`} accessibilityState={{ selected: reposted }} hitSlop={6} style={styles.actionWithCount} onPress={() => setReposted(!reposted)}>
+            <Ionicons name={reposted ? 'repeat' : 'repeat-outline'} size={22} color={reposted ? colors.coral : colors.navy} />
+            <Text style={styles.count}>{post.reposts + (reposted ? 1 : 0)}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Open comments, ${post.comments} comments`} hitSlop={6} style={styles.actionWithCount} onPress={() => Alert.alert('Comments', 'The full comment thread is coming in the next MeetU build.')}>
+            <Ionicons name="chatbubble-outline" size={21} color={colors.navy} />
+            <Text style={styles.count}>{post.comments}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${saved ? 'Remove saved' : 'Save'} post, ${post.bookmarks + (saved ? 1 : 0)} saves`} accessibilityState={{ selected: saved }} hitSlop={6} style={styles.actionWithCount} onPress={() => setSaved(!saved)}>
+            <Ionicons name={saved ? 'bookmark' : 'bookmark-outline'} size={21} color={saved ? colors.coral : colors.navy} />
+            <Text style={styles.count}>{post.bookmarks + (saved ? 1 : 0)}</Text>
+          </Pressable>
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Share post, ${post.shares} shares`} hitSlop={6} style={styles.share} onPress={() => Share.share({ message: `${post.caption}\nShared from MeetU` })}>
+          <Ionicons name="paper-plane-outline" size={21} color={colors.navy} />
+          <Text style={styles.count}>{post.shares}</Text>
         </Pressable>
       </View>
       <Text style={styles.likedBy}>Liked by <Text style={styles.strong}>{post.likedBy[0]}</Text> and <Text style={styles.strong}>{post.likes - 1 + (liked ? 1 : 0)} others</Text></Text>
-      <Text style={styles.caption}><Text style={styles.strong}>{post.author.name} </Text>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>
+      {post.type !== 'text' && <Text style={styles.caption}><Text style={styles.strong}>{post.author.name} </Text>{caption}{captionIsLong && <Text onPress={() => setCaptionExpanded(!captionExpanded)} style={styles.more}> {captionExpanded ? 'less' : 'more'}</Text>}</Text>}
       <Pressable accessibilityRole="button" onPress={() => Alert.alert('Comments', `${post.comments} comments are waiting for you.`)}>
         <Text style={styles.viewComments}>View all {post.comments} comments</Text>
       </Pressable>
@@ -77,10 +95,13 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   name: { color: colors.navy, fontSize: 14, fontWeight: '700' },
   meta: { color: colors.muted, fontSize: 11 },
   postImage: { width: '100%', aspectRatio: 1.2, borderRadius: 13, backgroundColor: colors.subtle },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 19, paddingTop: 12, paddingBottom: 8 },
-  actionWithCount: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  share: { marginLeft: 'auto' },
-  count: { color: colors.navy, fontSize: 12 },
+  textPostBody: { padding: 15, borderRadius: 13, backgroundColor: colors.subtle },
+  textPostText: { color: colors.navy, fontSize: 16, lineHeight: 24 },
+  actions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 8, paddingBottom: 4 },
+  actionGroup: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  actionWithCount: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 44, minWidth: 44 },
+  share: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, minHeight: 44, minWidth: 52 },
+  count: { color: colors.navy, fontSize: 11, fontVariant: ['tabular-nums'] },
   likedBy: { color: colors.navy, fontSize: 12, marginBottom: 7 },
   strong: { fontWeight: '700', color: colors.navy },
   caption: { color: colors.navy, fontSize: 13, lineHeight: 19 },
