@@ -2,10 +2,13 @@ import { Ionicons } from '@expo/vector-icons'
 import { Image } from 'expo-image'
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { stories } from '../data/mock-data'
-import { colors } from '../theme/colors'
+import { useTheme } from '../theme/theme-provider'
+import type { ThemeColors } from '../theme/colors'
 import { UserAvatar } from './user-avatar'
 
 export function StoryStrip() {
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
       <Pressable accessibilityRole="button" accessibilityLabel="Create a story" style={styles.item} onPress={() => Alert.alert('Your story', 'Story creation is coming in the next MeetU build.') }>
@@ -25,7 +28,7 @@ export function StoryStrip() {
   )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   row: { paddingHorizontal: 17, gap: 17, paddingTop: 10, paddingBottom: 16 },
   item: { alignItems: 'center', width: 62, gap: 6 },
   addStory: { width: 60, height: 60, borderRadius: 30, padding: 2, borderWidth: 1.5, borderColor: colors.line },

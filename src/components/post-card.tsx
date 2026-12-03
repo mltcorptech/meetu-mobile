@@ -3,12 +3,15 @@ import { Image } from 'expo-image'
 import { useState } from 'react'
 import { Alert, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native'
 import type { MeetUPost } from '../data/mock-data'
-import { colors } from '../theme/colors'
+import { useTheme } from '../theme/theme-provider'
+import type { ThemeColors } from '../theme/colors'
 import { UserAvatar } from './user-avatar'
 
 type Props = { post: MeetUPost }
 
 export function PostCard({ post }: Props) {
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
   const [liked, setLiked] = useState(false)
   const [saved, setSaved] = useState(false)
   const [captionExpanded, setCaptionExpanded] = useState(false)
@@ -66,7 +69,7 @@ export function PostCard({ post }: Props) {
   )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: { paddingHorizontal: 17, paddingTop: 14, paddingBottom: 17, borderBottomWidth: 1, borderBottomColor: colors.line, backgroundColor: colors.surface },
   authorRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 10 },
   authorText: { flex: 1, gap: 3 },

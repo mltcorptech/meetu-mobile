@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { colors } from '../../src/theme/colors'
+import { useTheme } from '../../src/theme/theme-provider'
+import type { ThemeColors } from '../../src/theme/colors'
 
 const choices = [
   { type: 'post', icon: 'images-outline' as const, title: 'Create a post', detail: 'Share photos, thoughts, or updates.' },
@@ -9,6 +10,8 @@ const choices = [
 ]
 
 export default function CreateScreen() {
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
   const router = useRouter()
   return (
     <View style={styles.screen}>
@@ -21,4 +24,4 @@ export default function CreateScreen() {
   )
 }
 
-const styles = StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 22, paddingTop: 36 }, eyebrow: { color: colors.coral, fontSize: 12, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' }, title: { color: colors.navy, fontSize: 28, fontWeight: '800', letterSpacing: -0.8, marginTop: 8 }, subtitle: { color: colors.muted, fontSize: 14, marginTop: 7 }, choices: { gap: 12, marginTop: 31 }, choice: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.surface, borderRadius: 19, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 15, paddingVertical: 17, minHeight: 91 }, icon: { width: 48, height: 48, borderRadius: 16, backgroundColor: colors.coralSoft, alignItems: 'center', justifyContent: 'center' }, choiceText: { flex: 1, gap: 5 }, choiceTitle: { color: colors.navy, fontSize: 15, fontWeight: '700' }, choiceDetail: { color: colors.muted, fontSize: 12, lineHeight: 17 }, note: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 22 }, noteText: { color: colors.muted, fontSize: 12 } })
+const createStyles = (colors: ThemeColors) => StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 22, paddingTop: 36 }, eyebrow: { color: colors.coral, fontSize: 12, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' }, title: { color: colors.navy, fontSize: 28, fontWeight: '800', letterSpacing: -0.8, marginTop: 8 }, subtitle: { color: colors.muted, fontSize: 14, marginTop: 7 }, choices: { gap: 12, marginTop: 31 }, choice: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.surface, borderRadius: 19, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 15, paddingVertical: 17, minHeight: 91 }, icon: { width: 48, height: 48, borderRadius: 16, backgroundColor: colors.coralSoft, alignItems: 'center', justifyContent: 'center' }, choiceText: { flex: 1, gap: 5 }, choiceTitle: { color: colors.navy, fontSize: 15, fontWeight: '700' }, choiceDetail: { color: colors.muted, fontSize: 12, lineHeight: 17 }, note: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 22 }, noteText: { color: colors.muted, fontSize: 12 } })

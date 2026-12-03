@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons'
 import { Tabs } from 'expo-router'
 import { StyleSheet, View } from 'react-native'
-import { colors } from '../../src/theme/colors'
+import { useTheme } from '../../src/theme/theme-provider'
+import type { ThemeColors } from '../../src/theme/colors'
 
 const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
   index: 'home-outline',
@@ -12,6 +13,8 @@ const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
 }
 
 export default function TabLayout() {
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
   return (
     <Tabs screenOptions={({ route }) => ({
       headerShown: false,
@@ -33,7 +36,7 @@ export default function TabLayout() {
   )
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   bar: { height: 76, backgroundColor: colors.surface, borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth, elevation: 0 },
   createButton: { width: 38, height: 38, borderRadius: 20, backgroundColor: colors.coral, alignItems: 'center', justifyContent: 'center', marginTop: -1 },
 })
