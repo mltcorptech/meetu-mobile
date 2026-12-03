@@ -1,0 +1,73 @@
+export type MeetUUser = {
+  id: string
+  name: string
+  handle: string
+  avatar: string
+  verified?: boolean
+  seen?: boolean
+}
+
+export type MeetUPost = {
+  id: string
+  author: MeetUUser
+  location?: string
+  time: string
+  caption: string
+  image: string
+  likes: number
+  comments: number
+  likedBy: string[]
+  previewComment: { author: string; text: string }
+}
+
+const photo = (id: string, width = 900) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`
+
+export const me: MeetUUser = {
+  id: 'me',
+  name: 'TshEpiso M',
+  handle: '@tshepiso_m',
+  avatar: photo('photo-1534528741775-53994a69daeb', 160),
+}
+
+export const stories: MeetUUser[] = [
+  { id: 'zan', name: 'ZaneleM', handle: '@zanele_m', avatar: photo('photo-1531123897727-8f129e1688ce', 160), seen: false },
+  { id: 'thabo', name: 'Thabo_97', handle: '@thabo_97', avatar: photo('photo-1500648767791-00dcc994a43e', 160), seen: false },
+  { id: 'neo', name: 'Neo_Kay', handle: '@neo_kay', avatar: photo('photo-1524504388940-b1c1722653e1', 160), seen: true },
+  { id: 'lerato', name: 'LeratoM', handle: '@lerato_m', avatar: photo('photo-1534528741775-53994a69daeb', 160), seen: false },
+  { id: 'mpho', name: 'Mpho_R', handle: '@mpho_r', avatar: photo('photo-1506794778202-cad84cf45f1d', 160), seen: true },
+]
+
+export const posts: MeetUPost[] = [
+  {
+    id: 'post-1',
+    author: { ...stories[0], verified: true },
+    location: 'Cape Town, South Africa',
+    time: '2h',
+    caption: 'A little golden hour never hurt anybody. Saving this one for the days that need a reminder to slow down. #GoldenHour #CapeTown',
+    image: photo('photo-1470252649378-9c29740c9fa8'),
+    likes: 842,
+    comments: 127,
+    likedBy: ['Thabo_97', 'Neo_Kay'],
+    previewComment: { author: 'Neo_Kay', text: 'This view is beautiful!' },
+  },
+  {
+    id: 'post-2',
+    author: { ...stories[1], verified: true },
+    location: 'Johannesburg, South Africa',
+    time: '4h',
+    caption: 'Weekend plans: good music, good people, and absolutely nowhere to be. ✨',
+    image: photo('photo-1519608487953-e999c86e7455'),
+    likes: 516,
+    comments: 38,
+    likedBy: ['LeratoM'],
+    previewComment: { author: 'Mpho_R', text: 'This is the energy!' },
+  },
+]
+
+export const conversations = [
+  { id: 'chat-1', user: stories[0], preview: 'Hey! How are you?', time: '2m', unread: 2 },
+  { id: 'chat-2', user: stories[1], preview: 'Sounds good! 👍', time: '12m', unread: 1 },
+  { id: 'chat-3', user: stories[2], preview: 'See you later!', time: '1h', unread: 0 },
+  { id: 'chat-4', user: stories[3], preview: 'Okay, thanks!', time: '2h', unread: 0 },
+]
