@@ -13,18 +13,28 @@ type ConversationListRowProps = {
 
 export function ConversationListRow({ conversation, colors, onPress }: ConversationListRowProps) {
   const styles = createStyles(colors)
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Open conversation with ${conversation.user.name}. ${conversation.preview}. ${conversation.unread ? `${conversation.unread} unread messages.` : ''}`}
-      onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-    >
-      <UserAvatar uri={conversation.user.avatar} size={56} />
+  const isGroup = conversation.isGroup
+  const title = isGroup ? conversation.name : conversation.user.name
+  const accessibilityLabel = `${isGroup ? 'Group chat' : 'Conversation with ' + title}. ${conversation.preview}. ${conversation.unread ? `${conversation.unread} unread messages.` : ''}${isGroup ? ' Group chat details are not available in this inbox-only preview.' : ''}`
+  const content = (
+    <>
+      {isGroup ? (
+        <View accessible={false} style={styles.groupAvatar}>
+          {conversation.participants.slice(0, 4).map((participant, index) => {
+            const positions = [styles.groupAvatarCellOne, styles.groupAvatarCellTwo, styles.groupAvatarCellThree, styles.groupAvatarCellFour]
+            return (
+              <View key={participant.id} style={[styles.groupAvatarCell, positions[index]]}>
+                <UserAvatar uri={participant.avatar} size={27} />
+              </View>
+            )
+          })}
+        </View>
+      ) : (
+        <UserAvatar uri={conversation.user.avatar} size={56} />
+      )}
       <View style={styles.copy}>
         <View style={styles.topLine}>
-          <Text numberOfLines={1} style={styles.name}>{conversation.user.name}</Text>
+          <Text numberOfLines={1} style={styles.name}>{title}</Text>
           <Text style={styles.time}>{conversation.time} ago</Text>
         </View>
         <View style={styles.bottomLine}>
@@ -36,22 +46,43 @@ export function ConversationListRow({ conversation, colors, onPress }: Conversat
           )}
         </View>
       </View>
+    </>
+  )
+
+  if (isGroup) {
+    return <View accessible accessibilityLabel={accessibilityLabel} style={styles.row}>{content}</View>
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      {content}
     </Pressable>
   )
 }
 
 const createStyles = (colors: MessagePalette) => StyleSheet.create({
   row: {
-    minHeight: 82,
+    minHeight: 88,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 14,
+    gap: 13,
+    paddingHorizontal: 18,
     backgroundColor: colors.surface,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.line,
   },
   pressed: { opacity: 0.72 },
+  groupAvatar: { width: 56, height: 56, position: 'relative' },
+  groupAvatarCell: { position: 'absolute', width: 29, height: 29, borderRadius: 15, borderWidth: 1, borderColor: colors.surface, overflow: 'hidden' },
+  groupAvatarCellOne: { top: 0, left: 0 },
+  groupAvatarCellTwo: { top: 0, right: 0 },
+  groupAvatarCellThree: { bottom: 0, left: 0 },
+  groupAvatarCellFour: { bottom: 0, right: 0 },
   copy: { flex: 1, minWidth: 0, gap: 7 },
   topLine: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { flex: 1, color: colors.text, fontSize: 15, fontWeight: '700' },

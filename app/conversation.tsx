@@ -47,7 +47,7 @@ export default function ConversationScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Back to Messages" onPress={() => router.back()} style={styles.headerButton}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Messages" onPress={() => router.back()} style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}>
           <Ionicons name="arrow-back" size={23} color={colors.primary} />
         </Pressable>
         <UserAvatar uri={conversation.user.avatar} size={48} />
@@ -59,7 +59,7 @@ export default function ConversationScreen() {
           accessibilityRole="button"
           accessibilityLabel="More conversation options"
           onPress={() => Alert.alert('Conversation options', 'Profile, mute, report, and block controls are not available in this prototype.')}
-          style={styles.headerButton}
+          style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}
         >
           <Ionicons name="ellipsis-horizontal" size={22} color={colors.primary} />
         </Pressable>
@@ -82,7 +82,7 @@ export default function ConversationScreen() {
           accessibilityRole="button"
           accessibilityLabel="Add an attachment"
           onPress={() => Alert.alert('Attachments', 'Photo and post sharing are planned for a later phase.')}
-          style={styles.attachmentButton}
+          style={({ pressed }) => [styles.attachmentButton, pressed && styles.pressed]}
         >
           <Ionicons name="add" size={25} color={colors.primary} />
         </Pressable>
@@ -100,7 +100,7 @@ export default function ConversationScreen() {
           accessibilityState={{ disabled: !draft.trim() }}
           disabled={!draft.trim()}
           onPress={sendMessage}
-          style={[styles.sendButton, !draft.trim() && styles.disabledSend]}
+          style={({ pressed }) => [styles.sendButton, !draft.trim() && styles.disabledSend, pressed && styles.pressed]}
         >
           <Ionicons name="paper-plane" size={19} color={colors.surface} />
         </Pressable>
@@ -110,9 +110,10 @@ export default function ConversationScreen() {
 }
 
 const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.surface },
+  screen: { flex: 1, backgroundColor: colors.background },
   header: { minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 11, paddingHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, backgroundColor: colors.surface },
   headerButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.72 },
   headerCopy: { flex: 1, minWidth: 0, gap: 3 },
   personName: { color: colors.text, fontSize: 16, fontWeight: '700' },
   handle: { color: colors.muted, fontSize: 13 },

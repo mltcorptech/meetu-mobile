@@ -121,10 +121,13 @@ export const messageRequests = [
 ]
 
 export const conversations = [
-  { id: 'chat-1', user: stories[0], preview: 'Hey! How are you?', time: '2m', unread: 2 },
-  { id: 'chat-2', user: stories[1], preview: 'Sounds good!', time: '12m', unread: 1 },
-  { id: 'chat-3', user: stories[2], preview: 'See you later!', time: '1h', unread: 0 },
-  { id: 'chat-4', user: stories[3], preview: 'Okay, thanks!', time: '2h', unread: 0 },
+  { id: 'chat-1', isGroup: false as const, name: stories[0].name, user: stories[0], participants: [stories[0]], preview: 'Hey! How are you?', time: '2m', unread: 2 },
+  { id: 'group-chat-1', isGroup: true as const, name: 'Weekend plans', user: stories[0], participants: [stories[0], stories[1], stories[2]], preview: 'Zanele: Saturday works for me', time: '8m', unread: 3 },
+  { id: 'chat-2', isGroup: false as const, name: stories[1].name, user: stories[1], participants: [stories[1]], preview: 'Sounds good!', time: '12m', unread: 1 },
+  { id: 'group-chat-2', isGroup: true as const, name: 'Campus crew', user: stories[1], participants: [stories[1], stories[3], stories[4]], preview: 'Lerato: See you all there!', time: '36m', unread: 0 },
+  { id: 'chat-3', isGroup: false as const, name: stories[2].name, user: stories[2], participants: [stories[2]], preview: 'See you later!', time: '1h', unread: 0 },
+  { id: 'group-chat-3', isGroup: true as const, name: 'Cape Town foodies', user: stories[0], participants: [stories[0], stories[2], stories[4]], preview: 'Neo: Found a great spot downtown', time: '2h', unread: 0 },
+  { id: 'chat-4', isGroup: false as const, name: stories[3].name, user: stories[3], participants: [stories[3]], preview: 'Okay, thanks!', time: '2h', unread: 0 },
 ]
 
 export type ConversationMessage = {

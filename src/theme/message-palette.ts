@@ -4,6 +4,8 @@ export type MessagePalette = {
   background: string
   surface: string
   primary: string
+  outgoing: string
+  onOutgoing: string
   text: string
   muted: string
   line: string
@@ -16,6 +18,8 @@ export function getMessagePalette(colorScheme: 'light' | 'dark', theme: ThemeCol
       background: '#EAEAEA',
       surface: '#FFFFFF',
       primary: '#171717',
+      outgoing: theme.coral,
+      onOutgoing: '#202B40',
       text: '#303030',
       muted: '#777777',
       line: 'rgba(119, 119, 119, 0.22)',
@@ -27,6 +31,8 @@ export function getMessagePalette(colorScheme: 'light' | 'dark', theme: ThemeCol
     background: theme.background,
     surface: theme.surface,
     primary: theme.navy,
+    outgoing: theme.coral,
+    onOutgoing: '#202B40',
     text: theme.navy,
     muted: theme.muted,
     line: theme.line,
