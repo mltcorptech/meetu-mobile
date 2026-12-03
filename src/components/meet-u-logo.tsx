@@ -1,7 +1,9 @@
 import { Text, View } from 'react-native'
-import { colors } from '../theme/colors'
+import { useTheme } from '../theme/theme-provider'
+import type { ThemeColors } from '../theme/colors'
 
 export function MeetULogo() {
+  const { colors } = useTheme()
   return (
     <View accessibilityLabel="MeetU" style={{ flexDirection: 'row', alignItems: 'center' }}>
       <Text style={{ color: colors.navy, fontFamily: 'System', fontSize: 25, fontWeight: '800', letterSpacing: -1.4 }}>

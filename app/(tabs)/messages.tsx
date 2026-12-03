@@ -2,10 +2,13 @@ import { Ionicons } from '@expo/vector-icons'
 import { useRouter } from 'expo-router'
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { conversations } from '../../src/data/mock-data'
-import { colors } from '../../src/theme/colors'
+import { useTheme } from '../../src/theme/theme-provider'
+import type { ThemeColors } from '../../src/theme/colors'
 import { UserAvatar } from '../../src/components/user-avatar'
 
 export default function MessagesScreen() {
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
   const router = useRouter()
   return (
     <View style={styles.screen}>
@@ -21,4 +24,4 @@ export default function MessagesScreen() {
   )
 }
 
-const styles = StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.background }, content: { paddingHorizontal: 19, paddingTop: 18, paddingBottom: 20 }, title: { color: colors.navy, fontSize: 27, fontWeight: '800', letterSpacing: -0.7 }, subtitle: { color: colors.muted, fontSize: 13, marginTop: 5 }, search: { height: 46, borderRadius: 13, backgroundColor: colors.subtle, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 8, marginTop: 20 }, searchInput: { flex: 1, fontSize: 13, color: colors.navy }, requests: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 15, borderBottomWidth: 1, borderColor: colors.line }, requestIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.coralSoft, alignItems: 'center', justifyContent: 'center' }, section: { color: colors.navy, fontSize: 15, fontWeight: '700', marginTop: 22, marginBottom: 4 }, row: { flexDirection: 'row', alignItems: 'center', gap: 11, minHeight: 72, borderBottomWidth: 1, borderColor: colors.line }, conversation: { flex: 1, gap: 5 }, name: { color: colors.navy, fontSize: 13, fontWeight: '700' }, preview: { color: colors.muted, fontSize: 12 }, right: { alignItems: 'flex-end', gap: 6 }, time: { color: colors.muted, fontSize: 10 }, badge: { minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 5, backgroundColor: colors.coral, justifyContent: 'center', alignItems: 'center' }, badgeText: { color: colors.surface, fontSize: 10, fontWeight: '700' } })
+const createStyles = (colors: ThemeColors) => StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.background }, content: { paddingHorizontal: 19, paddingTop: 18, paddingBottom: 20 }, title: { color: colors.navy, fontSize: 27, fontWeight: '800', letterSpacing: -0.7 }, subtitle: { color: colors.muted, fontSize: 13, marginTop: 5 }, search: { height: 46, borderRadius: 13, backgroundColor: colors.subtle, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 8, marginTop: 20 }, searchInput: { flex: 1, fontSize: 13, color: colors.navy }, requests: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 15, borderBottomWidth: 1, borderColor: colors.line }, requestIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.coralSoft, alignItems: 'center', justifyContent: 'center' }, section: { color: colors.navy, fontSize: 15, fontWeight: '700', marginTop: 22, marginBottom: 4 }, row: { flexDirection: 'row', alignItems: 'center', gap: 11, minHeight: 72, borderBottomWidth: 1, borderColor: colors.line }, conversation: { flex: 1, gap: 5 }, name: { color: colors.navy, fontSize: 13, fontWeight: '700' }, preview: { color: colors.muted, fontSize: 12 }, right: { alignItems: 'flex-end', gap: 6 }, time: { color: colors.muted, fontSize: 10 }, badge: { minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 5, backgroundColor: colors.coral, justifyContent: 'center', alignItems: 'center' }, badgeText: { color: colors.surface, fontSize: 10, fontWeight: '700' } })

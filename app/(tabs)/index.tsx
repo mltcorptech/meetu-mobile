@@ -6,16 +6,16 @@ import { posts } from '../../src/data/mock-data'
 
 export default function HomeScreen() {
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-background dark:bg-background-dark">
       <AppHeader />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-3">
         <StoryStrip />
         <View className="flex-row items-baseline gap-2 px-[18px] pt-1 pb-2">
-          <Text className="text-ink text-[17px] font-bold">Your feed</Text>
-          <Text className="text-muted text-[11px]">From people you follow</Text>
+          <Text className="text-ink dark:text-ink-dark text-[17px] font-bold">Your feed</Text>
+          <Text className="text-muted dark:text-muted-dark text-[11px]">From people you follow</Text>
         </View>
         {posts.map((post) => <PostCard key={post.id} post={post} />)}
-        <View className="items-center p-6"><Text className="text-muted text-xs">You&apos;re all caught up</Text></View>
+        <View className="items-center p-6"><Text className="text-muted dark:text-muted-dark text-xs">You&apos;re all caught up</Text></View>
       </ScrollView>
     </View>
   )

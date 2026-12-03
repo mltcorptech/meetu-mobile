@@ -3,10 +3,13 @@ import { Image } from 'expo-image'
 import { useRouter } from 'expo-router'
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { me, posts } from '../src/data/mock-data'
-import { colors } from '../src/theme/colors'
+import { useTheme } from '../src/theme/theme-provider'
+import type { ThemeColors } from '../src/theme/colors'
 import { UserAvatar } from '../src/components/user-avatar'
 
 export default function ProfileScreen() {
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
   const router = useRouter()
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -20,4 +23,4 @@ export default function ProfileScreen() {
   )
 }
 
-const styles = StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.background }, content: { padding: 20, paddingBottom: 32 }, back: { width: 44, height: 44, alignItems: 'flex-start', justifyContent: 'center' }, identity: { alignItems: 'center', gap: 7, paddingTop: 8 }, name: { color: colors.navy, fontSize: 20, fontWeight: '800', marginTop: 4 }, handle: { color: colors.muted, fontSize: 13 }, bio: { color: colors.navy, fontSize: 13, marginTop: 6 }, stats: { flexDirection: 'row', justifyContent: 'center', marginTop: 24, gap: 44 }, stat: { alignItems: 'center', gap: 3 }, statValue: { color: colors.navy, fontSize: 16, fontWeight: '800' }, statLabel: { color: colors.muted, fontSize: 11 }, edit: { height: 44, backgroundColor: colors.coral, borderRadius: 14, justifyContent: 'center', alignItems: 'center', marginTop: 22 }, editText: { color: colors.surface, fontSize: 13, fontWeight: '700' }, section: { color: colors.navy, fontSize: 16, fontWeight: '700', marginTop: 25, marginBottom: 11 }, grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, tile: { width: '48%', flexGrow: 1, aspectRatio: 0.95, borderRadius: 12, backgroundColor: colors.subtle } })
+const createStyles = (colors: ThemeColors) => StyleSheet.create({ screen: { flex: 1, backgroundColor: colors.background }, content: { padding: 20, paddingBottom: 32 }, back: { width: 44, height: 44, alignItems: 'flex-start', justifyContent: 'center' }, identity: { alignItems: 'center', gap: 7, paddingTop: 8 }, name: { color: colors.navy, fontSize: 20, fontWeight: '800', marginTop: 4 }, handle: { color: colors.muted, fontSize: 13 }, bio: { color: colors.navy, fontSize: 13, marginTop: 6 }, stats: { flexDirection: 'row', justifyContent: 'center', marginTop: 24, gap: 44 }, stat: { alignItems: 'center', gap: 3 }, statValue: { color: colors.navy, fontSize: 16, fontWeight: '800' }, statLabel: { color: colors.muted, fontSize: 11 }, edit: { height: 44, backgroundColor: colors.coral, borderRadius: 14, justifyContent: 'center', alignItems: 'center', marginTop: 22 }, editText: { color: colors.surface, fontSize: 13, fontWeight: '700' }, section: { color: colors.navy, fontSize: 16, fontWeight: '700', marginTop: 25, marginBottom: 11 }, grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, tile: { width: '48%', flexGrow: 1, aspectRatio: 0.95, borderRadius: 12, backgroundColor: colors.subtle } })
