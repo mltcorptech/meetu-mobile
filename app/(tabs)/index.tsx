@@ -1,30 +1,22 @@
+import { ScrollView, Text, View } from 'react-native'
 import { AppHeader } from '../../src/components/app-header'
 import { PostCard } from '../../src/components/post-card'
 import { StoryStrip } from '../../src/components/story-strip'
 import { posts } from '../../src/data/mock-data'
-import { colors } from '../../src/theme/colors'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
 
 export default function HomeScreen() {
   return (
-    <View style={styles.screen}>
+    <View className="flex-1 bg-background">
       <AppHeader />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-3">
         <StoryStrip />
-        <View style={styles.feedHeading}><Text style={styles.heading}>Your feed</Text><Text style={styles.subheading}>From people you follow</Text></View>
+        <View className="flex-row items-baseline gap-2 px-[18px] pt-1 pb-2">
+          <Text className="text-ink text-[17px] font-bold">Your feed</Text>
+          <Text className="text-muted text-[11px]">From people you follow</Text>
+        </View>
         {posts.map((post) => <PostCard key={post.id} post={post} />)}
-        <View style={styles.end}><Text style={styles.endText}>You&apos;re all caught up</Text></View>
+        <View className="items-center p-6"><Text className="text-muted text-xs">You&apos;re all caught up</Text></View>
       </ScrollView>
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { paddingBottom: 14 },
-  feedHeading: { flexDirection: 'row', alignItems: 'baseline', gap: 8, paddingHorizontal: 18, paddingTop: 4, paddingBottom: 7 },
-  heading: { color: colors.navy, fontSize: 17, fontWeight: '700' },
-  subheading: { color: colors.muted, fontSize: 11 },
-  end: { padding: 25, alignItems: 'center' },
-  endText: { color: colors.muted, fontSize: 12 },
-})
