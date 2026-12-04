@@ -31,6 +31,7 @@ Update links and status tables when documents move. The approved product source 
 ## Checks available today
 
 - `pnpm typecheck`
+- `pnpm test` (Node built-in unit tests)
 - `pnpm dev` (Expo web preview)
 - `pnpm ios`, `pnpm android`, `pnpm web`, `pnpm start` (Expo commands; platform environment may be required)
 

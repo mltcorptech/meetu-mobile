@@ -88,8 +88,8 @@ export function PostCard({ post }: Props) {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  card: { paddingHorizontal: 17, paddingTop: 14, paddingBottom: 17, borderBottomWidth: 1, borderBottomColor: colors.line, backgroundColor: colors.surface },
-  authorRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 10 },
+  card: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 18, marginHorizontal: 12, marginBottom: 10, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, backgroundColor: colors.surface, overflow: 'hidden' },
+  authorRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 14, gap: 11 },
   authorText: { flex: 1, gap: 3 },
   nameLine: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   name: { color: colors.navy, fontSize: 14, fontWeight: '700' },

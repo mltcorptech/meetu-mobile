@@ -16,7 +16,7 @@ export function StoryStrip() {
           <Image source={{ uri: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80' }} contentFit="cover" style={styles.addPhoto} />
           <View style={styles.addBadge}><Ionicons name="add" size={16} color={colors.surface} /></View>
         </View>
-        <Text style={styles.label}>Your story</Text>
+        <Text style={styles.label}>Add story</Text>
       </Pressable>
       {stories.map((story) => (
         <Pressable key={story.id} accessibilityRole="button" accessibilityLabel={`View ${story.name}'s story`} style={styles.item} onPress={() => Alert.alert(`${story.name}'s story`, 'Story viewer is coming in the next MeetU build.')}>
@@ -29,9 +29,9 @@ export function StoryStrip() {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  row: { paddingHorizontal: 17, gap: 17, paddingTop: 10, paddingBottom: 16 },
-  item: { alignItems: 'center', width: 62, gap: 6 },
-  addStory: { width: 60, height: 60, borderRadius: 30, padding: 2, borderWidth: 1.5, borderColor: colors.line },
+  row: { paddingHorizontal: 18, gap: 15, paddingTop: 12, paddingBottom: 14 },
+  item: { alignItems: 'center', width: 66, gap: 7 },
+  addStory: { width: 62, height: 62, borderRadius: 22, padding: 2, borderWidth: 1.5, borderColor: colors.line },
   addPhoto: { width: '100%', height: '100%', borderRadius: 30 },
   addBadge: { position: 'absolute', right: -2, bottom: -1, width: 23, height: 23, borderRadius: 12, backgroundColor: colors.coral, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.background },
   label: { color: colors.navy, fontSize: 11, fontWeight: '500', maxWidth: 68 },

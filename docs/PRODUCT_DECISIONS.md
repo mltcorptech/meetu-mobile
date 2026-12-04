@@ -21,22 +21,26 @@
 
 ## 2. Visual identity
 
-### Approved palette: Palette 6 — Monochrome
+### Approved palette direction: Palette 1 — Monochrome with Palette 3 — Cape Blue
 
-| Token | Value | Intended use |
+The user explicitly requested both supplied palettes for the app redesign. Keep the palette definitions distinct and use them as one coordinated system rather than adding a new palette-selection control.
+
+| Role | Monochrome | Cape Blue |
 |---|---|---|
-| Primary | `#171717` | Primary controls, selected states, strong emphasis |
-| Secondary | `#777777` | Secondary text and subdued icons |
-| Background | `#EAEAEA` | Main light-mode background |
-| Surface | `#FFFFFF` | Cards, sheets, and input surfaces |
-| Text | `#303030` | Main text |
+| Primary | `#171717` (light), `#F5F5F5` (dark) | `#2B5D8A` (light), `#8DB9E0` (dark) |
+| Secondary | `#777777` (light), `#A3A3A3` (dark) | `#8EABC4` (light), `#91AFC9` (dark) |
+| Background | `#EAEAEA` (light), `#111111` (dark) | `#EDF2F6` (light), `#101A26` (dark) |
+| Surface | `#FFFFFF` (light), `#1C1C1C` (dark) | `#FFFFFF` (light), `#1A2938` (dark) |
+| Text | `#303030` (light), `#F2F2F2` (dark) | `#263645` (light), `#EAF1F7` (dark) |
+| Muted text | `#777777` (light), `#A3A3A3` (dark) | `#718397` (light), `#A5B5C5` (dark) |
+| Border | `#E0E0E0` (light), `#333333` (dark) | `#D9E2EA` (light), `#304254` (dark) |
 
 Visual rules:
-- Use a monochrome black, white, and grey interface.
-- Do not introduce pink, coral, rose, magenta, blue, or other decorative accent colours unless explicitly approved.
+- Preserve monochrome neutrals as the core of the light interface; use Cape Blue for functional emphasis, icons, and selected states.
+- Use the supplied Cape Blue dark surfaces for dark appearance, with monochrome grey neutral secondary text.
+- Do not introduce additional decorative accent colours.
 - Keep contrast, spacing, typography, and iconography consistent.
-- Photos and video thumbnails may naturally contain colour; the **interface chrome** should remain monochrome.
-- Dark mode may be supported, but its exact token values should be finalized separately rather than guessed.
+- Photos and video thumbnails may naturally contain colour; interface chrome follows the coordinated tokens above.
 
 ## 3. Global navigation and header
 
@@ -48,7 +52,7 @@ Use four persistent bottom tabs:
 3. Messages
 4. Settings
 
-Use clear icons and short labels. Show the active tab distinctly in monochrome.
+Use clear icons and short labels. Show the active tab with the approved functional Cape Blue accent.
 
 ### Approved Home header — Option 2
 
@@ -314,7 +318,7 @@ The Home global header must not appear on Discover, Messages, or Settings.
 | Area | Decision | Status |
 |---|---|---|
 | Product | Social media app, not dating/matching | Agreed |
-| Palette | Palette 6 — Monochrome | Approved |
+| Palette | Palette 1 — Monochrome neutrals with Palette 3 — Cape Blue functional accents | Approved |
 | Home header | Option 2: logo left, Create and profile right | Approved |
 | Header scope | Global branded header only on Home | Approved |
 | Bottom navigation | Home, Discover, Messages, Settings | Approved |
@@ -341,16 +345,11 @@ Your job is to preserve the approved product and UI decisions below. Do not rede
 
 ### A. Visual system
 
-Use Palette 6 — Monochrome:
-- Primary: `#171717`
-- Secondary: `#777777`
-- Background: `#EAEAEA`
-- Surface: `#FFFFFF`
-- Text: `#303030`
+Use Palette 1 — Monochrome and Palette 3 — Cape Blue as one coordinated system. Keep monochrome neutrals as the light appearance base and use Cape Blue for functional emphasis. Use the supplied Cape Blue surfaces for dark appearance; preserve the exact palette token values in `src/theme/colors.ts`. Do not add a palette selector unless separately requested.
 
-Use a clean, modern, professional visual language with restrained use of borders, subtle elevation, clear spacing, accessible contrast, and consistent iconography. Do not introduce pink, coral, rose, magenta, blue, or other decorative accent colours unless explicitly approved. Natural colours inside user-uploaded photos and videos are acceptable.
+Use a clean, modern, professional visual language with restrained use of borders, subtle elevation, clear spacing, accessible contrast, and consistent iconography. Do not introduce additional decorative accent colours. Natural colours inside user-uploaded photos and videos are acceptable.
 
-Support responsive layouts and consider light, dark, and system appearance modes. Do not invent final dark-mode tokens; define them consistently and document them for approval.
+Support responsive layouts and light, dark, and system appearance modes. Keep all primary and secondary text legible against their surfaces.
 
 ### B. Navigation and global header
 
@@ -465,7 +464,7 @@ Build detailed settings destinations for account/profile management, privacy and
 
 These areas have been discussed but still need more detailed decisions:
 - Exact final Discover screen variation and detailed filter taxonomy.
-- Final dark-mode colour tokens.
+
 - Detailed privacy defaults and message permissions.
 - Full message feature phasing and group-chat scope.
 - Detailed account verification process.

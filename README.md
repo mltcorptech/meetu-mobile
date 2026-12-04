@@ -6,11 +6,11 @@ MeetU is a social media app for adults (18+) in South Africa. It is a social pla
 
 ## Current status
 
-The app has Home, Discover, Create, Messages, Settings, Profile, and a shared composer screen. It uses demo fixtures and local UI state; there is no connected backend, authentication, media upload, or real message delivery. The Create tab, current coral/navy theme, Home header arrangement, and post action row are known differences from the approved product direction. These differences are documented, not silently changed by this documentation work.
+The app has four tabs (Home, Discover, Messages, Settings) and the existing Create, Profile, composer, conversation, and message-request routes. It uses demo fixtures and local UI state; there is no connected backend, authentication, media upload, or real message delivery. The interface uses the approved monochrome/Cape Blue light/dark palette system and shared native-style surfaces. Existing interactions are preserved; no new social or messaging behavior was added in the UI refresh.
 
 ## Requirements
 
-- Node.js compatible with the installed Expo SDK and React Native versions.
+- Node.js 22.6+ (the unit-test command uses Node's built-in TypeScript stripping), compatible with the installed Expo SDK and React Native versions.
 - pnpm `12.3.4` (declared in `package.json` under `packageManager`).
 - For native device/simulator use, install the appropriate platform tooling or open the project in Expo Go as supported by your environment.
 
@@ -27,9 +27,10 @@ Useful checks:
 
 ```sh
 pnpm typecheck
+pnpm test
 ```
 
-There is currently no configured unit-test, end-to-end-test, or lint script in `package.json`. Do not report those checks as run unless they are added and executed.
+`pnpm test` uses Node's built-in test runner and covers the shared light/dark palette contrast and demo inbox search behavior. There is no configured end-to-end-test or lint script; verify interactive UI flows in the Expo preview when a change affects them.
 
 ## Repository map
 
@@ -41,7 +42,8 @@ app/                  Expo Router routes and layouts
   profile.tsx          Profile prototype
 src/components/        Shared header, logo, post, story, and avatar UI
 src/data/mock-data.ts  Typed demo users, posts, stories, and conversations
-src/theme/             Theme tokens and appearance provider
+src/data/search-conversations.ts  Inbox search matching
+src/theme/             Palette tokens and appearance provider
 docs/                  Product decisions, architecture, workflow, build journey
 ```
 

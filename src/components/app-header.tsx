@@ -27,8 +27,8 @@ export function AppHeader() {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  header: { minHeight: 58, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, backgroundColor: colors.background },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  createButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.coral, alignItems: 'center', justifyContent: 'center' },
-  profileButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  header: { minHeight: 66, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, backgroundColor: colors.background },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  createButton: { width: 44, height: 44, borderRadius: 16, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  profileButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: colors.border },
 })

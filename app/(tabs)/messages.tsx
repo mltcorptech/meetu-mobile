@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { ConversationListRow } from '../../src/components/conversation-list-row'
 import { conversations, messageRequests } from '../../src/data/mock-data'
+import { filterConversationsByQuery } from '../../src/data/search-conversations'
 import { useTheme } from '../../src/theme/theme-provider'
 import { getMessagePalette } from '../../src/theme/message-palette'
 
@@ -20,12 +21,7 @@ export default function MessagesScreen() {
     setIsSearchOpen(false)
     Keyboard.dismiss()
   }
-  const visibleConversations = conversations.filter((conversation) => {
-    const searchableText = conversation.isGroup
-      ? `${conversation.name} ${conversation.participants.map(({ name, handle }) => `${name} ${handle}`).join(' ')} ${conversation.preview}`
-      : `${conversation.user.name} ${conversation.user.handle} ${conversation.preview}`
-    return searchableText.toLocaleLowerCase().includes(normalizedQuery)
-  })
+  const visibleConversations = filterConversationsByQuery(conversations, searchQuery)
   const emptyTitle = normalizedQuery ? 'No conversations found' : 'No conversations yet'
   const emptyDescription = normalizedQuery
     ? 'Try another name, handle, or message keyword.'
@@ -133,10 +129,10 @@ export default function MessagesScreen() {
 
 const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { paddingTop: 12, paddingBottom: 20 },
-  header: { minHeight: 54, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, marginBottom: 14 },
+  content: { paddingTop: 18, paddingBottom: 28 },
+  header: { minHeight: 58, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, marginBottom: 12 },
   searchHeader: { position: 'relative', zIndex: 3, paddingHorizontal: 18 },
-  title: { flex: 1, color: colors.primary, fontSize: 30, fontWeight: '800', letterSpacing: -0.7 },
+  title: { flex: 1, color: colors.primary, fontSize: 31, fontWeight: '800', letterSpacing: -0.8 },
   dismissSearchOverlay: { position: 'absolute', top: 70, right: 0, bottom: 0, left: 0, zIndex: 2 },
   headerActions: { flexDirection: 'row', alignItems: 'center' },
   headerAction: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
@@ -145,13 +141,13 @@ const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleShee
   searchInput: { flex: 1, minWidth: 0, height: 50, color: colors.text, fontSize: 16 },
   searchAction: { minWidth: 54, height: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
   searchActionText: { color: colors.primary, fontSize: 14, fontWeight: '700' },
-  requestsEntry: { minHeight: 64, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginHorizontal: 18, marginTop: 14, marginBottom: 16, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 16, backgroundColor: colors.surface },
+  requestsEntry: { minHeight: 68, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginHorizontal: 16, marginTop: 12, marginBottom: 16, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 17, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   requestsCopy: { flex: 1, gap: 3 },
   requestsTitle: { color: colors.text, fontSize: 15, fontWeight: '700' },
   requestsDescription: { color: colors.muted, fontSize: 13, lineHeight: 18 },
   requestsTrailing: { flexDirection: 'row', alignItems: 'center', gap: 8, marginLeft: 12 },
   requestsCount: { minWidth: 22, color: colors.surface, backgroundColor: colors.primary, borderRadius: 11, paddingHorizontal: 6, paddingVertical: 3, fontSize: 12, fontWeight: '700', textAlign: 'center', overflow: 'hidden' },
-  rows: { backgroundColor: colors.surface },
+  rows: { marginHorizontal: 12, overflow: 'hidden', borderRadius: 17, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   emptyState: { alignItems: 'center', paddingHorizontal: 24, paddingTop: 37, paddingBottom: 32, marginHorizontal: 18, borderRadius: 18, backgroundColor: colors.surface },
   emptyIcon: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.subtle, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { color: colors.text, fontSize: 15, fontWeight: '700', marginTop: 12 },

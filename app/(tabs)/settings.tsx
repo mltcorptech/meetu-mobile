@@ -31,36 +31,49 @@ export default function SettingsScreen() {
         </View>
         <Ionicons name="chevron-forward" size={19} color={colors.muted} />
       </Pressable>
-      <View style={styles.rows}>
-        {rows.slice(0, 3).map((row) => (
-          <Pressable accessibilityRole="button" key={row.label} onPress={() => Alert.alert(row.label, 'This setting will be available in a future build.')} style={styles.row}>
-            <Ionicons name={row.icon} size={20} color={colors.navy} />
-            <Text style={styles.rowText}>{row.label}</Text>
-            <Ionicons name="chevron-forward" size={17} color={colors.muted} />
-          </Pressable>
-        ))}
-        <View style={styles.appearanceRow}>
-          <View style={styles.appearanceIcon}><Ionicons name={colorScheme === 'dark' ? 'moon-outline' : 'sunny-outline'} size={20} color={colors.coral} /></View>
-          <View style={styles.appearanceCopy}>
-            <Text style={styles.rowText}>Dark mode</Text>
-            <Text style={styles.appearanceHint}>{colorScheme === 'dark' ? 'On' : 'Off'}</Text>
-          </View>
-          <Switch
-            accessibilityLabel="Dark mode"
-            accessibilityRole="switch"
-            value={colorScheme === 'dark'}
-            onValueChange={(enabled) => setMode(enabled ? 'dark' : 'light')}
-            trackColor={{ false: colors.line, true: colors.coral }}
-            thumbColor={colors.surface}
-          />
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Account</Text>
+        <View style={styles.rows}>
+          {rows.slice(0, 3).map((row) => (
+            <Pressable accessibilityRole="button" key={row.label} onPress={() => Alert.alert(row.label, 'This setting will be available in a future build.')} style={styles.row}>
+              <Ionicons name={row.icon} size={20} color={colors.navy} />
+              <Text style={styles.rowText}>{row.label}</Text>
+              <Ionicons name="chevron-forward" size={17} color={colors.muted} />
+            </Pressable>
+          ))}
         </View>
-        {rows.slice(3).map((row) => (
-          <Pressable accessibilityRole="button" key={row.label} onPress={() => Alert.alert(row.label, 'This setting will be available in a future build.')} style={styles.row}>
-            <Ionicons name={row.icon} size={20} color={colors.navy} />
-            <Text style={styles.rowText}>{row.label}</Text>
-            <Ionicons name="chevron-forward" size={17} color={colors.muted} />
-          </Pressable>
-        ))}
+      </View>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>App preferences</Text>
+        <View style={styles.rows}>
+          <View style={styles.appearanceRow}>
+            <View style={styles.appearanceIcon}><Ionicons name={colorScheme === 'dark' ? 'moon-outline' : 'sunny-outline'} size={20} color={colors.coral} /></View>
+            <View style={styles.appearanceCopy}>
+              <Text style={styles.rowText}>Dark mode</Text>
+              <Text style={styles.appearanceHint}>{colorScheme === 'dark' ? 'On' : 'Off'}</Text>
+            </View>
+            <Switch
+              accessibilityLabel="Dark mode"
+              accessibilityRole="switch"
+              value={colorScheme === 'dark'}
+              onValueChange={(enabled) => setMode(enabled ? 'dark' : 'light')}
+              trackColor={{ false: colors.line, true: colors.coral }}
+              thumbColor={colors.surface}
+            />
+          </View>
+        </View>
+      </View>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Support</Text>
+        <View style={styles.rows}>
+          {rows.slice(3).map((row) => (
+            <Pressable accessibilityRole="button" key={row.label} onPress={() => Alert.alert(row.label, 'This setting will be available in a future build.')} style={styles.row}>
+              <Ionicons name={row.icon} size={20} color={colors.navy} />
+              <Text style={styles.rowText}>{row.label}</Text>
+              <Ionicons name="chevron-forward" size={17} color={colors.muted} />
+            </Pressable>
+          ))}
+        </View>
       </View>
       <Pressable accessibilityRole="button" style={styles.logout} onPress={() => Alert.alert('Log out', 'Authentication is not connected in this prototype.', [{ text: 'Got it', style: 'cancel' }])}>
         <Ionicons name="log-out-outline" size={18} color={colors.coral} />
@@ -73,16 +86,18 @@ export default function SettingsScreen() {
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { paddingHorizontal: 20, paddingTop: 19, paddingBottom: 24 },
-  title: { color: colors.navy, fontSize: 27, fontWeight: '800', marginBottom: 20 },
-  profile: { flexDirection: 'row', alignItems: 'center', gap: 13, backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.line, padding: 14 },
+  content: { paddingHorizontal: 20, paddingTop: 22, paddingBottom: 32 },
+  title: { color: colors.navy, fontSize: 30, fontWeight: '800', letterSpacing: -0.7, marginBottom: 20 },
+  profile: { flexDirection: 'row', alignItems: 'center', gap: 13, backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.line, padding: 15 },
   profileInfo: { flex: 1, gap: 4 },
   name: { color: colors.navy, fontSize: 15, fontWeight: '700' },
   handle: { color: colors.muted, fontSize: 12 },
   edit: { color: colors.coral, fontSize: 12, fontWeight: '600' },
-  rows: { marginTop: 18, backgroundColor: colors.surface, borderRadius: 15, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 14 },
-  row: { minHeight: 53, flexDirection: 'row', alignItems: 'center', gap: 13, borderBottomWidth: 1, borderColor: colors.line },
-  appearanceRow: { minHeight: 61, flexDirection: 'row', alignItems: 'center', gap: 13, borderBottomWidth: 1, borderColor: colors.line },
+  section: { marginTop: 20 },
+  sectionTitle: { color: colors.muted, fontSize: 13, fontWeight: '700', marginBottom: 9, marginLeft: 3 },
+  rows: { backgroundColor: colors.surface, borderRadius: 17, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 15 },
+  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  appearanceRow: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: 13 },
   appearanceIcon: { width: 24, alignItems: 'center' },
   appearanceCopy: { flex: 1, gap: 2 },
   appearanceHint: { color: colors.muted, fontSize: 11 },

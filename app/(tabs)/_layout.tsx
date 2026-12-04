@@ -26,7 +26,7 @@ export default function TabLayout() {
   return (
     <Tabs screenOptions={({ route }) => ({
       headerShown: false,
-      tabBarActiveTintColor: route.name === 'messages' ? messagesPalette.primary : colors.coral,
+      tabBarActiveTintColor: messagesPalette.primary,
       tabBarInactiveTintColor: colors.muted,
       tabBarLabelStyle: { fontSize: 10, fontWeight: '600', marginTop: -2 },
       tabBarStyle: styles.bar,
@@ -46,5 +46,5 @@ export default function TabLayout() {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  bar: { height: 76, backgroundColor: colors.surface, borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth, elevation: 0 },
+  bar: { height: 80, backgroundColor: colors.surface, borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth, elevation: 0 },
 })
