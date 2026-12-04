@@ -91,7 +91,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   subtitle: { color: colors.muted, fontSize: 12 },
   content: { paddingHorizontal: 18, paddingTop: 20, paddingBottom: 28, gap: 12 },
   sectionTitle: { color: colors.navy, fontSize: 16, fontWeight: '700', marginBottom: 2 },
-  requestCard: { padding: 15, borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  requestCard: { padding: 17, borderRadius: 19, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   personRow: { flexDirection: 'row', alignItems: 'center', gap: 11 },
   personDetails: { flex: 1, gap: 4 },
   personName: { color: colors.navy, fontSize: 15, fontWeight: '700' },

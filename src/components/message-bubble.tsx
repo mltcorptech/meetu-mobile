@@ -44,7 +44,7 @@ const createStyles = (colors: MessagePalette) => StyleSheet.create({
   messageColumn: { maxWidth: '78%', gap: 5 },
   incomingColumn: { alignItems: 'flex-start' },
   outgoingColumn: { alignItems: 'flex-end' },
-  bubble: { paddingHorizontal: 14, paddingVertical: 11, borderRadius: 22 },
+  bubble: { paddingHorizontal: 15, paddingVertical: 12, borderRadius: 20 },
   incomingBubble: { backgroundColor: colors.subtle, borderBottomLeftRadius: 8 },
   outgoingBubble: { backgroundColor: colors.outgoing, borderBottomRightRadius: 8 },
   messageText: { fontSize: 16, lineHeight: 23 },

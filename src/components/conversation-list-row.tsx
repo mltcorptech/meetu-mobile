@@ -67,7 +67,7 @@ export function ConversationListRow({ conversation, colors, onPress }: Conversat
 
 const createStyles = (colors: MessagePalette) => StyleSheet.create({
   row: {
-    minHeight: 88,
+    minHeight: 90,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 13,

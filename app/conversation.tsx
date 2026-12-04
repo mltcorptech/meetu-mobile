@@ -111,7 +111,7 @@ export default function ConversationScreen() {
 
 const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  header: { minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 11, paddingHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, backgroundColor: colors.surface },
+  header: { minHeight: 78, flexDirection: 'row', alignItems: 'center', gap: 11, paddingHorizontal: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, backgroundColor: colors.surface },
   headerButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.72 },
   headerCopy: { flex: 1, minWidth: 0, gap: 3 },
@@ -121,7 +121,7 @@ const createStyles = (colors: ReturnType<typeof getMessagePalette>) => StyleShee
   historyContent: { flexGrow: 1, paddingHorizontal: 14, paddingTop: 18, paddingBottom: 14 },
   datePill: { alignSelf: 'center', paddingHorizontal: 13, paddingVertical: 6, borderRadius: 16, backgroundColor: colors.subtle, marginBottom: 23 },
   dateText: { color: colors.muted, fontSize: 12, fontWeight: '600' },
-  composer: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 12, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line, backgroundColor: colors.surface },
+  composer: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 14, paddingTop: 11, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line, backgroundColor: colors.surface },
   attachmentButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.subtle },
   messageInput: { flex: 1, minWidth: 0, minHeight: 48, paddingHorizontal: 16, borderRadius: 25, backgroundColor: colors.subtle, color: colors.text, fontSize: 16 },
   sendButton: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },

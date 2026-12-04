@@ -46,5 +46,5 @@ export default function TabLayout() {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  bar: { height: 76, backgroundColor: colors.surface, borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth, elevation: 0 },
+  bar: { height: 80, backgroundColor: colors.surface, borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth, elevation: 0 },
 })
